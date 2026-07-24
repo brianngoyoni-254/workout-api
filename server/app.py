@@ -15,8 +15,6 @@ from schemas import (
 )
 
 app = Flask(__name__)
-# DATABASE_URL lets tests point at an in-memory DB; defaults to the same
-# sqlite file used before if the env var isn't set.
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///app.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.json.compact = False
@@ -25,16 +23,16 @@ migrate = Migrate(app, db)
 db.init_app(app)
 
 
-# ---------------------------------------------------------------------------
+
 # Helpers
-# ---------------------------------------------------------------------------
+
 def error_response(message, status=400):
     return make_response(jsonify({"errors": message if isinstance(message, list) else [message]}), status)
 
 
-# ---------------------------------------------------------------------------
+
 # Workouts
-# ---------------------------------------------------------------------------
+
 @app.get("/workouts")
 def get_workouts():
     workouts = Workout.query.all()
@@ -88,9 +86,9 @@ def delete_workout(id):
     return make_response("", 204)
 
 
-# ---------------------------------------------------------------------------
+
 # Exercises
-# ---------------------------------------------------------------------------
+
 @app.get("/exercises")
 def get_exercises():
     exercises = Exercise.query.all()
@@ -144,9 +142,9 @@ def delete_exercise(id):
     return make_response("", 204)
 
 
-# ---------------------------------------------------------------------------
+
 # Adding an exercise to a workout
-# ---------------------------------------------------------------------------
+
 @app.post("/workouts/<int:workout_id>/exercises/<int:exercise_id>/workout_exercises")
 def add_exercise_to_workout(workout_id, exercise_id):
     workout = db.session.get(Workout, workout_id)
