@@ -1,0 +1,29 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual env / Pipenv
+.venv/
+venv/
+
+# Env vars
+.env
+
+# Database
+*.db
+*.sqlite3
+instance/
+
+# Migrations metadata (keep versions/, ignore local cache if any)
+migrations/__pycache__/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
