@@ -12,7 +12,7 @@ VALID_CATEGORIES = {"strength", "cardio", "flexibility", "balance", "sports"}
 class Exercise(db.Model):
     __tablename__ = "exercises"
 
-    # ---- Table constraints -------------------------------------------------
+    # Table constraints 
     __table_args__ = (
         # Table constraint #1: exercise names must be unique (case aside)
         UniqueConstraint("name", name="uq_exercise_name"),
@@ -28,7 +28,7 @@ class Exercise(db.Model):
     category = db.Column(db.String, nullable=False)
     equipment_needed = db.Column(db.Boolean, nullable=False, default=False)
 
-    # ---- Relationships -------------------------------------------------------
+    # Relationships 
     workout_exercises = db.relationship(
         "WorkoutExercise",
         back_populates="exercise",
@@ -41,7 +41,7 @@ class Exercise(db.Model):
         viewonly=True,
     )
 
-    # ---- Model validations -----------------------------------------------
+    # Model validations 
     @validates("name")
     def validate_name(self, key, value):
         # Model validation #1: name must be present and non-trivial
@@ -74,7 +74,7 @@ class Exercise(db.Model):
 class Workout(db.Model):
     __tablename__ = "workouts"
 
-    # ---- Table constraints -------------------------------------------------
+    # Table constraints 
     __table_args__ = (
         # Table constraint #1: duration must be a positive number of minutes
         CheckConstraint("duration_minutes > 0", name="ck_workout_duration_positive"),
@@ -85,7 +85,7 @@ class Workout(db.Model):
     duration_minutes = db.Column(db.Integer, nullable=False)
     notes = db.Column(db.Text)
 
-    # ---- Relationships -------------------------------------------------------
+    # Relationships 
     workout_exercises = db.relationship(
         "WorkoutExercise",
         back_populates="workout",
@@ -98,7 +98,7 @@ class Workout(db.Model):
         viewonly=True,
     )
 
-    # ---- Model validations -----------------------------------------------
+    #  Model validations 
     @validates("date")
     def validate_date(self, key, value):
         # Model validation #1: workout date cannot be in the future
@@ -128,7 +128,7 @@ class Workout(db.Model):
 class WorkoutExercise(db.Model):
     __tablename__ = "workout_exercises"
 
-    # ---- Table constraints -------------------------------------------------
+    #  Table constraints 
     __table_args__ = (
         # Table constraint #1: reps must be non-negative when present
         CheckConstraint("reps IS NULL OR reps >= 0", name="ck_we_reps_nonneg"),
@@ -148,11 +148,11 @@ class WorkoutExercise(db.Model):
     sets = db.Column(db.Integer)
     duration_seconds = db.Column(db.Integer)
 
-    # ---- Relationships -------------------------------------------------------
+    #  Relationships 
     workout = db.relationship("Workout", back_populates="workout_exercises")
     exercise = db.relationship("Exercise", back_populates="workout_exercises")
 
-    # ---- Model validations -----------------------------------------------
+    # Model validations 
     @validates("reps", "sets", "duration_seconds")
     def validate_nonnegative_numbers(self, key, value):
         # Model validation #1 (covers reps/sets/duration_seconds): must be
